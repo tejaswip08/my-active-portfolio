@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "Tejaswi P — Frontend Engineer",
   description:
     "Portfolio of Tejaswi P, a Bengaluru-based frontend engineer building with React, Next.js and Vue. Creator of CodeBridge, shortlisted at RevenueCat Shipaton 2026.",
-  icons: { icon: "/portfolio-icon.png" },
   openGraph: {
     title: "Tejaswi P — Frontend Engineer",
     description: "React · Next.js · Vue. Hackathon builder.",
