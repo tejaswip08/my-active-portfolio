@@ -69,6 +69,7 @@ export const projects: Project[] = [
     stack: ["React Native", "Expo", "TypeScript", "Reanimated", "AWS Amplify", "OneSignal", "RevenueCat"],
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tejaswisagar.myloginapptwo" },
+      { label: "Shipaton App Store", href: "https://apps.shipaton.com/app/codebridge" },
       { label: "Devpost", href: "https://devpost.com/software/codebridge-6wytns" },
     ],
     accent: "lime",
