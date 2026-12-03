@@ -103,7 +103,7 @@ export const projects: Project[] = [
       "Say one sentence and an AI narrator writes, voices and branches a horror story around every answer you give. A self-hosted MCP server with an Echo Show simulator in the browser.",
     stack: ["TypeScript", "MCP", "Amazon Bedrock", "Polly", "Alexa+"],
     links: [
-      { label: "Live", href: "https://haunt-firetv.vercel.app" },
+      { label: "Live", href: "https://haunt-alexa.vercel.app" },
       { label: "GitHub", href: "https://github.com/tejaswip08/haunt-alexa" },
       { label: "Devpost", href: "https://devpost.com/software/haunt-storytelling" },
     ],
