@@ -119,7 +119,10 @@ export const projects: Project[] = [
     description:
       "One new hand-made 3D puzzle every night. Slip past the guards, do the job, don't get seen — played right inside Reddit.",
     stack: ["TypeScript", "Three.js", "Reddit Devvit"],
-    links: [{ label: "GitHub", href: "https://github.com/tejaswip08/hush-heist-reddit" }],
+    links: [
+      { label: "Play on Reddit", href: "https://www.reddit.com/r/hush_heist_dev/" },
+      { label: "GitHub", href: "https://github.com/tejaswip08/hush-heist-reddit" },
+    ],
     accent: "sky",
     emoji: "🕵️",
     logo: "/logos/hush.png",
