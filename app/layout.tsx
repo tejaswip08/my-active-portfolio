@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tejaswiportfolioweb.vercel.app"),
   title: "Tejaswi P — Frontend Engineer",
   description:
-    "Portfolio of Tejaswi P, a Bengaluru-based frontend engineer building with React, Next.js, Vue and React Native. Creator of CodeBridge, shortlisted at RevenueCat Shipaton 2026.",
+    "Portfolio of Tejaswi P, a Bengaluru-based frontend engineer building with React, Next.js and Vue. Creator of CodeBridge, shortlisted at RevenueCat Shipaton 2026.",
   icons: { icon: "/portfolio-icon.png" },
   openGraph: {
     title: "Tejaswi P — Frontend Engineer",
-    description: "React · Next.js · Vue · React Native. Hackathon builder.",
+    description: "React · Next.js · Vue. Hackathon builder.",
     images: ["/hero.jpg"],
   },
 };

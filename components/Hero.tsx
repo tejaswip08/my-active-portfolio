@@ -49,7 +49,7 @@ const floaters = [
   { label: "</>", className: "left-[-6%] top-[8%] bg-lime text-ink", depth: 30, delay: 0 },
   { label: "React", className: "right-[-8%] top-[4%] bg-ink-2 text-sky border border-line", depth: 45, delay: 0.4 },
   { label: "Vue", className: "right-[-4%] bottom-[30%] bg-ink-2 text-lime border border-line", depth: 25, delay: 0.8 },
-  { label: "React Native", className: "left-[-10%] bottom-[18%] bg-pink text-ink", depth: 40, delay: 1.2 },
+  { label: "TypeScript", className: "left-[-10%] bottom-[18%] bg-pink text-ink", depth: 40, delay: 1.2 },
   { label: "Next.js", className: "left-[30%] bottom-[-5%] bg-ink-2 text-white border border-line", depth: 20, delay: 0.6 },
 ];
 

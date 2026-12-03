@@ -1,11 +1,11 @@
 export const profile = {
   name: "Tejaswi P",
   surname: "Sagar",
-  roles: ["Frontend Engineer", "React & Next.js Dev", "Vue.js Specialist", "React Native Builder", "Hackathon Hacker"],
+  roles: ["Frontend Engineer", "React & Next.js Dev", "Vue.js Specialist", "Hackathon Hacker"],
   location: "Bengaluru, India",
   email: "tejaswip0811@gmail.com",
   summary:
-    "Software Engineer with 3.2 years of experience building responsive, high-performance web and mobile apps with React, Vue and React Native. I turn complex UI problems into interfaces people actually enjoy using.",
+    "Software Engineer with 3.2 years of experience building responsive, high-performance web apps with React, Next.js and Vue. I turn complex UI problems into interfaces people actually enjoy using.",
   resume: "/Tejaswi_FrontEnd_Resume.pdf",
   whatsapp: "916363151733",
   links: {
@@ -63,7 +63,7 @@ export const projects: Project[] = [
     event: "RevenueCat Shipaton 2026",
     badge: "Shortlisted · later selection round",
     description:
-      "An internal Q&A app for dev teams. Post a question with screenshots, let AI route it to the right colleague, and get answers as text, photos or voice notes. Helpers climb a 3D leaderboard. Used daily inside our own company. I designed and built the entire mobile app — glass UI, custom floating tab bar, flying bee mascot and animated onboarding.",
+      "An internal Q&A app for dev teams. Post a question with screenshots, let AI route it to the right colleague, and get answers as text, photos or voice notes. Helpers climb a 3D leaderboard. Used daily inside our own company. It was my first React Native app: I picked it up for the hackathon, and my React background made it surprisingly quick to design and build the whole mobile UI — glass design, custom floating tab bar, flying bee mascot and animated onboarding.",
     stack: ["React Native", "Expo", "TypeScript", "Reanimated", "AWS Amplify", "OneSignal", "RevenueCat"],
     links: [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tejaswisagar.myloginapptwo" },
@@ -116,9 +116,9 @@ export const projects: Project[] = [
   },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
+export const skills: { group: string; note?: string; items: string[] }[] = [
   { group: "Frontend", items: ["React.js", "Next.js", "Vue 2 & 3", "TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3"] },
-  { group: "Mobile", items: ["React Native", "Expo", "Expo Router", "Reanimated"] },
+  { group: "Mobile (exploring)", note: "Picked up React Native for a hackathon — shipped CodeBridge to Google Play and found that my React skills carry over really well.", items: ["React Native", "Expo", "Expo Router", "Reanimated"] },
   { group: "UI", items: ["Tailwind CSS", "MUI", "Vuetify", "Bootstrap", "Motion", "Three.js"] },
   { group: "State & Data", items: ["Redux", "Vuex", "Context API", "GraphQL", "REST APIs"] },
   { group: "Cloud & Tools", items: ["AWS Amplify", "AWS Cognito", "Razorpay", "RevenueCat", "OneSignal", "Git", "Vite", "Webpack"] },

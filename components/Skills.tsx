@@ -24,6 +24,7 @@ export default function Skills() {
                 <span className={`h-3 w-3 rounded-full ${colors[gi % colors.length].split(" ")[0]}`} />
                 <h3 className="text-lg font-semibold">{g.group}</h3>
               </div>
+              {g.note && <p className="-mt-2 mb-4 text-sm text-mute">{g.note}</p>}
               <div className="flex flex-wrap gap-2">
                 {g.items.map((s, i) => (
                   <motion.span

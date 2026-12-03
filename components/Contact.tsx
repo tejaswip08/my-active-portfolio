@@ -73,7 +73,7 @@ export default function Contact() {
               <SplitText text="Let's build it." delay={0.2} />
             </h2>
             <p className="mt-6 max-w-md text-ink/75">
-              I&apos;m open to frontend and React Native roles, freelance work and hackathon collabs. Pick WhatsApp or email — whatever&apos;s easier for you.
+              I&apos;m open to frontend roles, freelance work and hackathon collabs. Pick WhatsApp or email — whatever&apos;s easier for you.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">

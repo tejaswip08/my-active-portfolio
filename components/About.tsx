@@ -53,8 +53,9 @@ export default function About() {
                 I&apos;m a frontend engineer at <span className="text-lime">Mobil80 Solutions</span> in Bengaluru, where I build
                 enterprise Vue.js and GraphQL apps for clients. Outside work I ship hackathon projects — a{" "}
                 <span className="text-pink">3D vampire tab manager</span>, <span className="text-violet">voice-driven horror stories</span> for Alexa+, a{" "}
-                <span className="text-sky">stealth game</span> inside Reddit, and <span className="text-lime">CodeBridge</span>, a React Native app my own
-                company now uses every day.
+                <span className="text-sky">stealth game</span> inside Reddit, and <span className="text-lime">CodeBridge</span> — my first React Native app, built
+                for a hackathon, that my own company now uses every day. Picking up React Native showed me how far my React skills
+                carry over to mobile.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
