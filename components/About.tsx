@@ -38,7 +38,7 @@ export default function About() {
   return (
     <section id="about" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="about me" title="Half human," accent="half keyboard." />
+        <SectionTitle kicker="about me" title="I build interfaces" accent="people love to use." />
 
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div ref={photoRef} className="relative h-[460px] sm:h-[540px]">
