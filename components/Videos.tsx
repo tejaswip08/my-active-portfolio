@@ -86,7 +86,7 @@ export default function Videos() {
     <section id="videos" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <SectionTitle kicker="demo videos" title="See them" accent="in action." accentClass="text-[#FF4d4d]" />
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {vids.map((p, i) => (
             <Player key={p.video} id={p.video!} title={p.name} event={p.event} logo={p.logo} i={i} />
           ))}

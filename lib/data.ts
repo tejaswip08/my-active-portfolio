@@ -109,6 +109,7 @@ export const projects: Project[] = [
     accent: "violet",
     emoji: "👻",
     logo: "/logos/haunt.svg",
+    video: "N5dXm8s0-ck",
   },
   {
     name: "Hush",
