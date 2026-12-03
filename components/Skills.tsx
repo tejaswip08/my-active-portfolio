@@ -9,7 +9,7 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="toolbox" title={<>The stack I <span className="text-sky">reach for.</span></>} />
+        <SectionTitle kicker="toolbox" title="The stack I" accent="reach for." accentClass="text-sky" />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((g, gi) => (
             <motion.div

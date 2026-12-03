@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, Download } from "lucide-react";
 import { profile } from "@/lib/data";
+import { Magnetic } from "./fx";
 
 const links = [
   { id: "about", label: "About" },
@@ -74,13 +75,13 @@ export default function Nav() {
           ))}
         </ul>
 
-        <a
+        <Magnetic className="hidden md:inline-block"><a
           href={profile.resume}
           download
           className="hidden items-center gap-2 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink transition-transform hover:scale-105 md:inline-flex"
         >
           <Download size={16} /> Resume
-        </a>
+        </a></Magnetic>
 
         <button className="md:hidden" onClick={() => setOpen((o) => !o)} aria-label="Toggle menu">
           {open ? <X /> : <Menu />}

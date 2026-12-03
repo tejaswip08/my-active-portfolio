@@ -1,14 +1,18 @@
 "use client";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { Briefcase, Check } from "lucide-react";
 import { experience } from "@/lib/data";
 import { Reveal, SectionTitle, Chip } from "./ui";
 
 export default function Experience() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 80%", "end 60%"] });
+  const line = useSpring(scrollYProgress, { stiffness: 100, damping: 25 });
   return (
     <section id="experience" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="experience" title={<>Where I <span className="text-violet">ship</span> for a living.</>} />
+        <SectionTitle kicker="experience" title="Where I ship" accent="for a living." accentClass="text-violet" />
 
         {experience.map((job) => (
           <div key={job.company} className="relative grid gap-10 lg:grid-cols-[1fr_1.2fr]">
@@ -35,7 +39,9 @@ export default function Experience() {
               </div>
             </Reveal>
 
-            <ul className="space-y-4">
+            <ul ref={listRef} className="relative space-y-4 pl-6">
+              <span className="absolute left-0 top-2 h-[calc(100%-1rem)] w-0.5 rounded-full bg-line" />
+              <motion.span className="absolute left-0 top-2 h-[calc(100%-1rem)] w-0.5 origin-top rounded-full bg-gradient-to-b from-lime via-violet to-pink" style={{ scaleY: line }} />
               {job.points.map((p, i) => (
                 <motion.li
                   key={p}

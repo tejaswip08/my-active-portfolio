@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, anima
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import { profile, stats } from "@/lib/data";
 import { Sparkle, Burst } from "./ui";
+import { Magnetic } from "./fx";
 
 function RoleRotator() {
   const [i, setI] = useState(0);
@@ -71,6 +72,12 @@ function Floater({ f, sx, sy }: { f: (typeof floaters)[number]; sx: MotionValue<
 }
 
 export default function Hero() {
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    const replay = () => setRun((r) => r + 1);
+    window.addEventListener("intro-done", replay);
+    return () => window.removeEventListener("intro-done", replay);
+  }, []);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 80, damping: 20 });
@@ -80,6 +87,7 @@ export default function Hero() {
 
   return (
     <section
+      key={run}
       id="top"
       className="relative overflow-hidden px-6 pb-20 pt-36 md:pt-44"
       onMouseMove={(e) => {
@@ -122,7 +130,12 @@ export default function Hero() {
               >
                 {idx === 1 ? (
                   <>
-                    {w} <span className="text-outline">P.</span>
+                    {w.split("").map((ch, k) => (
+                      <motion.span key={k} className="inline-block" whileHover={{ y: -14, color: "#d7f75b", rotate: -6 }} transition={{ type: "spring", stiffness: 500, damping: 12 }}>
+                        {ch}
+                      </motion.span>
+                    ))}{" "}
+                    <span className="text-outline">P.</span>
                     <motion.span
                       className="ml-3 inline-block align-middle"
                       animate={{ rotate: 360 }}
@@ -161,12 +174,12 @@ export default function Hero() {
             transition={{ delay: 0.65 }}
             className="mt-8 flex flex-wrap gap-3"
           >
-            <a href="#work" className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-ink transition-transform hover:scale-105">
+            <Magnetic><a href="#work" data-cursor="Go" className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-ink transition-transform hover:scale-105">
               See my work <ArrowUpRight size={18} className="transition-transform group-hover:rotate-45" />
-            </a>
-            <a href={profile.resume} download className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold transition-colors hover:border-pink hover:text-pink">
+            </a></Magnetic>
+            <Magnetic><a href={profile.resume} download data-cursor="PDF" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold transition-colors hover:border-pink hover:text-pink">
               <Download size={18} /> Download resume
-            </a>
+            </a></Magnetic>
           </motion.div>
 
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">

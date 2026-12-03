@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "motion/react";
+import { SplitText, Scramble } from "./fx";
 
 export function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
@@ -15,15 +16,18 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   );
 }
 
-export function SectionTitle({ kicker, title, id }: { kicker: string; title: React.ReactNode; id?: string }) {
+export function SectionTitle({ kicker, title, accent, accentClass = "text-lime", id }: { kicker: string; title: string; accent: string; accentClass?: string; id?: string }) {
   return (
-    <Reveal className="mb-12">
-      <p id={id} className="mb-3 font-mono text-sm text-lime scroll-mt-28">
-        {"// "}
-        {kicker}
-      </p>
-      <h2 className="text-4xl font-bold tracking-tight md:text-6xl">{title}</h2>
-    </Reveal>
+    <div className="mb-12">
+      <Reveal>
+        <p id={id} className="mb-3 font-mono text-sm text-lime scroll-mt-28">
+          <Scramble text={`// ${kicker}`} />
+        </p>
+      </Reveal>
+      <h2 className="text-4xl font-bold tracking-tight md:text-6xl">
+        <SplitText text={title} /> <SplitText text={accent} className={accentClass} delay={0.15} />
+      </h2>
+    </div>
   );
 }
 

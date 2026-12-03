@@ -28,6 +28,8 @@ function Card({ p, i }: { p: Project; i: number }) {
         const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width - 0.5);
         my.set((e.clientY - r.top) / r.height - 0.5);
+        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
       }}
       onMouseLeave={() => {
         mx.set(0);
@@ -38,6 +40,7 @@ function Card({ p, i }: { p: Project; i: number }) {
         p.featured ? "md:col-span-2" : ""
       }`}
     >
+      <div className="spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <div className={`pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-40 ${a.bg}`} />
 
       <div className="relative flex flex-wrap items-start justify-between gap-4">
@@ -79,6 +82,7 @@ function Card({ p, i }: { p: Project; i: number }) {
             href={l.href}
             target="_blank"
             rel="noreferrer"
+            data-cursor="Open"
             className="group/link inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-white"
           >
             {l.label}
@@ -95,7 +99,7 @@ export default function Projects() {
     <section id="work" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle kicker="selected work" title={<>Hackathon builds <span className="text-pink">&amp;</span> shipped apps.</>} />
+          <SectionTitle kicker="selected work" title="Hackathon builds &" accent="shipped apps." accentClass="text-pink" />
           <a
             href={profile.links.devpost}
             target="_blank"

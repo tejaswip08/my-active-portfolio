@@ -1,8 +1,30 @@
 "use client";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { hobbies, education, profile } from "@/lib/data";
 import { Reveal, SectionTitle } from "./ui";
+
+const speeds = [-60, 40, -30];
+
+function Photo({ p, i, progress }: { p: (typeof photos)[number]; i: number; progress: MotionValue<number> }) {
+  const y = useTransform(progress, [0, 1], [speeds[i], -speeds[i]]);
+  return (
+    <motion.div style={{ y }} className={`absolute ${p.className}`}>
+      <motion.div
+        data-cursor="Hi!"
+        className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-ink-3 shadow-2xl"
+        initial={{ opacity: 0, y: 60, scale: 0.85, rotate: -8 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: i * 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ scale: 1.06, rotate: i % 2 ? 3 : -3, zIndex: 10 }}
+      >
+        <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 60vw, 320px" className={`object-cover transition-transform duration-700 hover:scale-110 ${p.pos}`} />
+      </motion.div>
+    </motion.div>
+  );
+}
 
 const photos = [
   { src: "/about-1.jpg", alt: "Tejaswi on a rooftop café at sunset", className: "left-0 top-0 w-[58%] rotate-[-4deg]", pos: "object-[50%_45%]" },
@@ -11,25 +33,17 @@ const photos = [
 ];
 
 export default function About() {
+  const photoRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: photoRef, offset: ["start end", "end start"] });
   return (
     <section id="about" className="scroll-mt-24 px-6 py-28">
       <div className="mx-auto max-w-6xl">
-        <SectionTitle kicker="about me" title={<>Half human, <span className="text-lime">half keyboard.</span></>} />
+        <SectionTitle kicker="about me" title="Half human," accent="half keyboard." />
 
         <div className="grid items-center gap-16 lg:grid-cols-2">
-          <div className="relative h-[460px] sm:h-[540px]">
+          <div ref={photoRef} className="relative h-[460px] sm:h-[540px]">
             {photos.map((p, i) => (
-              <motion.div
-                key={p.src}
-                className={`absolute aspect-[4/5] overflow-hidden rounded-3xl border-4 border-ink-3 shadow-2xl ${p.className}`}
-                initial={{ opacity: 0, y: 40, scale: 0.9 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.7 }}
-                whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
-              >
-                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 768px) 60vw, 320px" className={`object-cover ${p.pos}`} />
-              </motion.div>
+              <Photo key={p.src} p={p} i={i} progress={scrollYProgress} />
             ))}
           </div>
 
