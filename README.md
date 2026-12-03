@@ -1,50 +1,28 @@
-# 👨‍💻 Tejaswi | Front End Web Developer Portfolio
+# tejaswi.dev — Portfolio
 
-Welcome to my personal portfolio website! This project showcases my skills, projects, and contact information in a clean, responsive, and modern interface built using **React.js** and modern frontend practices.
+Personal portfolio of **Tejaswi P**, frontend engineer in Bengaluru (React · Next.js · Vue · React Native).
 
-🌐 **Live Demo**: [https://tejaswiportfolioweb.vercel.app/](https://tejaswiportfolioweb.vercel.app/)
+**Live:** https://tejaswiportfolioweb.vercel.app
 
----
+## Stack
+- [Next.js](https://nextjs.org) (App Router, static export-friendly) + React 19 + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Motion](https://motion.dev) for animations (parallax hero, scroll reveals, tilt cards, rotating roles)
+- [lucide-react](https://lucide.dev) icons
 
-## 🛠️ Built With
+## Sections
+Hero · About (photos, hobbies, education) · Experience (Mobil80, ServiceWRK) · Projects (CodeBridge, Tabpire, Haunt for Alexa+, Hush) · Skills · Contact (email, socials, WhatsApp quick message)
 
-- ⚛️ React.js
-- 🌐 HTML5, CSS3
-- 🎨 Custom CSS styling with modern UI design
-- 🎯 Responsive layout (mobile-friendly)
-- 🔗 FontAwesome/React-Icons for icons
+All content lives in [`lib/data.ts`](lib/data.ts) — edit that one file to update the site.
 
----
-
-## 📌 Features
-
-- 🧑‍💻 **About Me Section**  
-  Brief introduction about myself as a professional frontend web developer.
-
-- 💼 **Portfolio/Skills Section**  
-  Highlights my core frontend skills like React.js, Vue.js, JavaScript, HTML, CSS.
-
-- 📞 **Contact Form**  
-  Functional contact form with fields for Name, Email, and Message.
-
-- 📷 **Profile Image**  
-  Rounded profile image with social media links (LinkedIn, GitHub, Instagram).
-
-- ☁️ **Glassmorphism UI**  
-  Modern UI inspired by glassmorphism and neumorphism design trends.
-
-- 📱 **Fully Responsive**  
-  Designed to look great on desktops, tablets, and smartphones.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have Node.js and npm installed.
-
+## Run locally
 ```bash
-node -v
-npm -v
+npm install
+npm run dev
+```
+Open http://localhost:3000.
+
+## Build
+```bash
+npm run build && npm start
 ```
