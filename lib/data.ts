@@ -53,6 +53,7 @@ export type Project = {
   links: { label: string; href: string }[];
   accent: "lime" | "violet" | "pink" | "sky";
   emoji: string;
+  logo: string;
   featured?: boolean;
   video?: string;
 };
@@ -72,6 +73,7 @@ export const projects: Project[] = [
     ],
     accent: "lime",
     emoji: "🐝",
+    logo: "/logos/codebridge.png",
     featured: true,
     video: "newwEc4QwTs",
   },
@@ -89,6 +91,7 @@ export const projects: Project[] = [
     ],
     accent: "pink",
     emoji: "🧛",
+    logo: "/logos/tabpire.png",
     video: "NyHaELa8cZQ",
   },
   {
@@ -105,6 +108,7 @@ export const projects: Project[] = [
     ],
     accent: "violet",
     emoji: "👻",
+    logo: "/logos/haunt.svg",
   },
   {
     name: "Hush",
@@ -116,6 +120,7 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/tejaswip08/hush-heist-reddit" }],
     accent: "sky",
     emoji: "🕵️",
+    logo: "/logos/hush.png",
   },
 ];
 

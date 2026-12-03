@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { projects } from "@/lib/data";
 import { SectionTitle, Icons } from "./ui";
 
-function Player({ id, title, event, i }: { id: string; title: string; event: string; i: number }) {
+function Player({ id, title, event, logo, i }: { id: string; title: string; event: string; logo: string; i: number }) {
   const [play, setPlay] = useState(false);
   return (
     <motion.div
@@ -59,9 +59,13 @@ function Player({ id, title, event, i }: { id: string; title: string; event: str
         </AnimatePresence>
       </div>
       <div className="mt-4 flex items-center justify-between gap-4">
-        <div>
+        <div className="flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt="" className="h-10 w-10 rounded-xl object-cover" />
+          <div>
           <h3 className="text-xl font-bold">{title}</h3>
           <p className="font-mono text-xs text-mute">{event}</p>
+          </div>
         </div>
         <a
           href={`https://www.youtube.com/watch?v=${id}`}
@@ -84,7 +88,7 @@ export default function Videos() {
         <SectionTitle kicker="demo videos" title="See them" accent="in action." accentClass="text-[#FF4d4d]" />
         <div className="grid gap-10 md:grid-cols-2">
           {vids.map((p, i) => (
-            <Player key={p.video} id={p.video!} title={p.name} event={p.event} i={i} />
+            <Player key={p.video} id={p.video!} title={p.name} event={p.event} logo={p.logo} i={i} />
           ))}
         </div>
       </div>

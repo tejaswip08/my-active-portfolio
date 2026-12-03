@@ -1,14 +1,15 @@
 "use client";
+import Image from "next/image";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { projects, type Project, profile } from "@/lib/data";
 import { SectionTitle, Chip, Icons } from "./ui";
 
-const accent: Record<Project["accent"], { bg: string; text: string; glow: string }> = {
-  lime: { bg: "bg-lime", text: "text-lime", glow: "group-hover:shadow-lime/20" },
-  violet: { bg: "bg-violet", text: "text-violet", glow: "group-hover:shadow-violet/25" },
-  pink: { bg: "bg-pink", text: "text-pink", glow: "group-hover:shadow-pink/20" },
-  sky: { bg: "bg-sky", text: "text-sky", glow: "group-hover:shadow-sky/20" },
+const accent: Record<Project["accent"], { bg: string; text: string; glow: string; ring: string }> = {
+  lime: { bg: "bg-lime", text: "text-lime", ring: "ring-lime/60", glow: "group-hover:shadow-lime/20" },
+  violet: { bg: "bg-violet", text: "text-violet", ring: "ring-violet/60", glow: "group-hover:shadow-violet/25" },
+  pink: { bg: "bg-pink", text: "text-pink", ring: "ring-pink/60", glow: "group-hover:shadow-pink/20" },
+  sky: { bg: "bg-sky", text: "text-sky", ring: "ring-sky/60", glow: "group-hover:shadow-sky/20" },
 };
 
 function Card({ p, i }: { p: Project; i: number }) {
@@ -45,8 +46,12 @@ function Card({ p, i }: { p: Project; i: number }) {
 
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <motion.span whileHover={{ rotate: 15, scale: 1.1 }} className={`flex h-14 w-14 items-center justify-center rounded-2xl text-3xl ${a.bg}`}>
-            {p.emoji}
+          <motion.span
+            whileHover={{ rotate: 12, scale: 1.12 }}
+            transition={{ type: "spring", stiffness: 400, damping: 12 }}
+            className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-ink-3 ring-2 ring-offset-2 ring-offset-ink-2 ${a.ring}`}
+          >
+            <Image src={p.logo} alt={`${p.name} logo`} fill sizes="64px" className="object-cover" />
           </motion.span>
           <div>
             <h3 className="text-2xl font-bold md:text-3xl">{p.name}</h3>
