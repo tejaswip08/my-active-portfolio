@@ -54,6 +54,7 @@ export type Project = {
   accent: "lime" | "violet" | "pink" | "sky";
   emoji: string;
   featured?: boolean;
+  video?: string;
 };
 
 export const projects: Project[] = [
@@ -72,6 +73,7 @@ export const projects: Project[] = [
     accent: "lime",
     emoji: "🐝",
     featured: true,
+    video: "newwEc4QwTs",
   },
   {
     name: "Tabpire",
@@ -87,6 +89,7 @@ export const projects: Project[] = [
     ],
     accent: "pink",
     emoji: "🧛",
+    video: "NyHaELa8cZQ",
   },
   {
     name: "Haunt for Alexa+",

@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
+import Videos from "@/components/Videos";
 import Contact from "@/components/Contact";
 import { Loader, Cursor, ScrollProgress, Ambient } from "@/components/fx";
 
@@ -22,6 +23,7 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
+        <Videos />
         <Skills />
         <Contact />
       </main>

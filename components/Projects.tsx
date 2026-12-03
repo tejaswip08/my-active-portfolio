@@ -76,6 +76,17 @@ function Card({ p, i }: { p: Project; i: number }) {
       </div>
 
       <div className="relative mt-auto flex flex-wrap gap-3 pt-8">
+        {p.video && (
+          <a
+            href={`https://www.youtube.com/watch?v=${p.video}`}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="Play"
+            className="group/yt inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition-transform hover:scale-105"
+          >
+            <Icons.youtube className="h-4 w-5 transition-transform group-hover/yt:scale-125" /> Watch demo
+          </a>
+        )}
         {p.links.map((l) => (
           <a
             key={l.href}
